@@ -202,7 +202,7 @@ ddk_uapi_headers_cc_library(
 
 hermetic_genrule(
     name = "kconfig.msm.generated",
-    srcs = glob(["**/Kconfig*"]) + ["//motorola/kernel/modules:moto_kconfigs_group"],
+    srcs = glob(["**/Kconfig*"]) + ["//vendor/motorola/sm8845-modules/motorola:moto_kconfigs_group"],
     outs = ["Kconfig.ext"],
     cmd = "KCONFIG_EXT_PREFIX={}/ $(location flatten_kconfig.sh) $(location Kconfig.msm) >$@".format(package_name()),
     tools = ["flatten_kconfig.sh"],
