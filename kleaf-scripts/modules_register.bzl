@@ -73,6 +73,8 @@ def _generate_ddk_target(
         kconfigs = [":kconfig.msm.generated"],
         kernel_build = ":{}_base_kernel".format(target_variant),
         deps = ddk_config_deps,
+        # The moto DDK modules in sm8845-modules build against this config.
+        visibility = ["//visibility:public"],
     )
 
     if config_path:
