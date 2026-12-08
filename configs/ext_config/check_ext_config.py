@@ -22,6 +22,9 @@ a dropped symbol is an error. The module that mirrors a fragment completely is
 also checked for coverage. Symbols a fragment sets but the module does not carry
 are always listed. Symbols with no Kconfig entry in the tree are only counted,
 because the config merge drops them; --verbose names them.
+
+A symbol in MODULE_ONLY is a deliberate exception: the module enables it while
+no fragment does, so it is not drift and not reported.
 """
 
 import argparse
@@ -42,6 +45,17 @@ MODULES = (
      ("moto-canoe.config", "moto-canoe-perf.config",
       "moto-canoe-vantage.config", "moto-canoe-avr.config"), False),
 )
+
+# (module file, symbol) pairs a module carries on purpose while no fragment
+# sets them. moto_perf_config.bzl is the union one canoe_perf build serves to
+# both products, and Motorola's moto_sched/Android.mk leaves
+# MOTO_FUTEX_INHERIT commented out, so nothing else enables the futex owner
+# boost that the perf build ships with mutex and rwsem inheritance. The pair
+# only covers the symbol while no fragment sets it: once a fragment does, the
+# module's value is checked against it like any other.
+MODULE_ONLY = {
+    ("moto_perf_config.bzl", "CONFIG_MOTO_FUTEX_INHERIT"),
+}
 
 #     "CONFIG_FOO":"y",
 FRAGMENT_LINE = re.compile(r'^\s*"?(CONFIG_[A-Za-z0-9_]+)"?\s*:\s*"([^"]*)"')
@@ -120,6 +134,8 @@ def check(module_file, dict_name, fragments, mirrors_fully, declared):
             expected[symbol] = value
 
     for symbol, value in sorted(actual.items()):
+        if symbol not in expected and (module_file, symbol) in MODULE_ONLY:
+            continue
         if symbol not in expected:
             errors.append((symbol, "{} sets {}, which no fragment sets".format(
                 module_file, symbol)))

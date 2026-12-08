@@ -5,7 +5,7 @@
 #
 #     configs/ext_config/check_ext_config.py
 #
-# The entries below are the ones moto-canoe-vantage.config and
+# The DTB entries below are the ones moto-canoe-vantage.config and
 # moto-canoe-avr.config set that have a Kconfig entry here
 # (moto-canoe-perf.config is comment-only). Both DTB symbols depend on
 # MMI_DEVICE_DTBS, so all three are needed for CONFIG_VANTAGE_DTB and
@@ -26,6 +26,27 @@
 #    drivers/remoteproc/qcom_q6v5_pas.c, so dropping either one would give the
 #    other device's modem two MPSS regions.
 #
+# The MOTO_* entries are for moto_sched, a DDK module rather than kernel code.
+# moto_sched.bzl selects locking/mutex.c, locking/rwsem.c, locking/futex.c and
+# the MDPF sources with conditional_srcs on CONFIG_MOTO_MUTEX_INHERIT,
+# CONFIG_MOTO_RWSEM_INHERIT, CONFIG_MOTO_FUTEX_INHERIT and
+# CONFIG_MOTO_ENABLE_MDPF, and msched_common.c gates the MDPF sysfs/uclamp code
+# on the last one at compile time, so all four have to be in the kernel config
+# for the module to be built with those sources. The symbols are declared in
+# sm8845-modules/motorola/drivers/moto_sched/Kconfig, which Kconfig.msm sources
+# and :kconfig.msm.generated flattens into Kconfig.ext for the kernel build, so
+# the config merge keeps them instead of dropping them as unknown.
+# moto-canoe.config sets MUTEX, RWSEM and MDPF (moto_consolidate_config.bzl
+# carries the same three for the consolidate variant), but nothing enables the
+# futex owner boost: moto_sched/Android.mk has its MOTO_FUTEX_INHERIT assignment
+# commented out, so it is enabled here deliberately, for both products.
+# MOTO_LOCKING_2 stays with the consolidate variant. moto_sched.bzl selects no
+# source on it, but the module's own code branches on it: msched_main.c calls
+# msched_oemdata_init() instead of the oem-data size test, msched_common.c
+# leaves android_vh_dup_task_struct to the v2 path, and locking_main.h drops the
+# UX_ENABLE_LOCK gate. Enabling it here would change what the perf build
+# compiles, which is a separate decision from the four symbols above.
+#
 # The rest of moto-canoe-vantage.config is not carried over: that fragment also
 # lists camera/capsense/charger features whose Kconfig symbols
 # (CAPSENSE_USB_CAL, CAPSENSE_HALL_CAL, USE_POWER_SUPPLY_ONLINE,
@@ -36,4 +57,8 @@ moto_perf_config = {
     "CONFIG_MMI_DEVICE_DTBS": "y",
     "CONFIG_VANTAGE_DTB": "y",
     "CONFIG_AVR_DTB": "y",
+    "CONFIG_MOTO_MUTEX_INHERIT": "y",
+    "CONFIG_MOTO_RWSEM_INHERIT": "y",
+    "CONFIG_MOTO_FUTEX_INHERIT": "y",
+    "CONFIG_MOTO_ENABLE_MDPF": "y",
 }
