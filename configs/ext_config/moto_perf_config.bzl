@@ -46,6 +46,9 @@
 # leaves android_vh_dup_task_struct to the v2 path, and locking_main.h drops the
 # UX_ENABLE_LOCK gate. Enabling it here would change what the perf build
 # compiles, which is a separate decision from the four symbols above.
+# SCHED_MOTO_UNFAIR is set because it guards struct msched_ops and the
+# set_moto_sched_enabled()/set_moto_sched_ops() exports in walt.h and walt.c;
+# without it moto_sched cannot compile or link. moto-canoe.config sets it to m.
 #
 # The rest of moto-canoe-vantage.config is not carried over: that fragment also
 # lists camera/capsense/charger features whose Kconfig symbols
@@ -61,4 +64,5 @@ moto_perf_config = {
     "CONFIG_MOTO_RWSEM_INHERIT": "y",
     "CONFIG_MOTO_FUTEX_INHERIT": "y",
     "CONFIG_MOTO_ENABLE_MDPF": "y",
+    "CONFIG_SCHED_MOTO_UNFAIR": "m",
 }
