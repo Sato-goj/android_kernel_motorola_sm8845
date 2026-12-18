@@ -265,6 +265,7 @@ filegroup(
         "//common:drivers/thermal/thermal_thresholds.h",
         "//common:drivers/tty/hvc/hvc_console.h",
         "//common:drivers/ufs/core/ufshcd-crypto.h",
+        "//common:drivers/ufs/core/ufshcd-priv.h",
         "//common:drivers/ufs/host/ufshcd-pltfrm.h",
         "//common:drivers/usb/dwc3/core.h",
         "//common:drivers/usb/dwc3/debug.h",
