@@ -78,8 +78,12 @@ def define_techpack_modules(target, msm_target, variant):
         "//{}/motorola/drivers/power/bm_adsp_ulog:{}_bm_adsp_ulog".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/regulator/cam_aw37004:{}_cam_aw37004".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/input/misc/goodix_fod_mmi:{}_goodix_fod_mmi".format(SOC_MODULES_REPO_PATH, target),
+        "//{}/motorola/drivers/input/touchscreen/goodix_thp:{}_goodix_brl_thp".format(SOC_MODULES_REPO_PATH, target),
+        "//{}/motorola/drivers/misc/hall:{}_hall_phone_case".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/mmi_annotate:{}_mmi_annotate".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/power/mmi_glink_charger:{}_mmi_glink_charger".format(SOC_MODULES_REPO_PATH, target),
+        "//{}/motorola/drivers/power/qpnp_adaptive_charge:{}_qpnp_adaptive_charge".format(SOC_MODULES_REPO_PATH, target),
+        "//{}/motorola/drivers/power/qti_glink_charger_v2:{}_qti_glink_charger_v2".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/mmi_info:{}_mmi_info".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/mmi_relay:{}_mmi_relay".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/misc/mmi_sys_temp:{}_mmi_sys_temp".format(SOC_MODULES_REPO_PATH, target),
@@ -94,6 +98,7 @@ def define_techpack_modules(target, msm_target, variant):
         "//{}/motorola/drivers/misc/sarsensor/semtech/sx937x:{}_sx937x_sar".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/input/touchscreen/touchscreen_mmi:{}_touchscreen_mmi".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/misc/utag:{}_utags".format(SOC_MODULES_REPO_PATH, target),
+        "//{}/motorola/drivers/watchdogtest:{}_watchdogtest".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/wonder:{}_wonder".format(SOC_MODULES_REPO_PATH, target),
     ]
 
