@@ -877,7 +877,6 @@ static void handle_message(struct battery_chg_dev *bcdev, void *data,
 	case BC_SET_NOTIFY_REQ:
 	case BC_DISABLE_NOTIFY_REQ:
 	case BC_SHUTDOWN_NOTIFY:
-	case BC_SHUTDOWN_NOTIFY_V2:
 	case BC_SHIP_MODE_REQ_SET:
 	case BC_CHG_CTRL_LIMIT_EN:
 		/* Always ACK response for notify or ship_mode request */
