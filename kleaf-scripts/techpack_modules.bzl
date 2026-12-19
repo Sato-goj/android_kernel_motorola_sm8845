@@ -95,6 +95,7 @@ def define_techpack_modules(target, msm_target, variant):
         "//{}/motorola/drivers/moto_swap5:{}_moto_swap5".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/moto_thread_vh:{}_moto_thread_vh".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/sensors:{}_sensors_class".format(SOC_MODULES_REPO_PATH, target),
+        "//{}/motorola/drivers/ese/st54spi_gpio:{}_stm_st54se_gpio".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/misc/sarsensor/semtech/sx937x:{}_sx937x_sar".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/input/touchscreen/touchscreen_mmi:{}_touchscreen_mmi".format(SOC_MODULES_REPO_PATH, target),
         "//{}/motorola/drivers/misc/utag:{}_utags".format(SOC_MODULES_REPO_PATH, target),
